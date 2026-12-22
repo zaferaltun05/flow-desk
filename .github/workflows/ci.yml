@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+      - name: Known vulnerabilities
+        shell: pwsh
+        run: |
+          $report = dotnet list package --vulnerable --include-transitive | Out-String
+          $report
+          if ($report -match '>\s') { exit 1 }
+      - run: ./build.ps1 -SkipTests
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlowDesk-win-x64
+          path: releases/*/*.zip
