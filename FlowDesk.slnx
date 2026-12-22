@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/FlowDesk.Core/FlowDesk.Core.csproj" />
+  <Project Path="src/FlowDesk.App/FlowDesk.App.csproj" />
+  <Project Path="tests/FlowDesk.Tests/FlowDesk.Tests.csproj" />
+</Solution>

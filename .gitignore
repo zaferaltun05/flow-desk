@@ -1,0 +1,20 @@
+# Build outputs and dependencies
+bin/
+obj/
+node_modules/
+out/
+dist/
+TestResults/
+
+# Local release packages (keep folder README)
+releases/*
+!releases/README.md
+
+# IDE and OS files
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+*.log
+tests/ui/failure.png
