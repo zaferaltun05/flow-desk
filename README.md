@@ -27,10 +27,10 @@ FlowDesk is a local program. You connect steps on a sheet, a **dry run** lists e
 
 Requires Windows 10 (1809) or 11, x64, and the WebView2 Runtime, which is part of current Windows versions.
 
-There is no published download yet. Build the portable package yourself:
+Download the ZIP from the [releases page](https://github.com/zaferaltun05/flow-desk/releases), compare it with `SHA256SUMS.txt`, unpack it and start `FlowDesk.exe`. Or build the package yourself:
 
 ```powershell
-git clone <this repository>
+git clone https://github.com/zaferaltun05/flow-desk.git
 cd flow-desk
 ./build.ps1          # tests, then releases/<version>/FlowDesk-<version>-win-x64.zip
 ```

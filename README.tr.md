@@ -25,7 +25,7 @@ FlowDesk bilgisayarınızda çalışır. Adımları bir çizim üzerinde bağlar
 
 ## Kurulum
 
-Windows 10 (1809) veya 11 x64 ile WebView2 Runtime gerekir (güncel Windows'ta vardır). Henüz yayımlanmış bir indirme yok; taşınabilir paketi siz derlersiniz:
+Windows 10 (1809) veya 11 x64 ile WebView2 Runtime gerekir (güncel Windows'ta vardır). ZIP dosyasını [sürümler sayfasından](https://github.com/zaferaltun05/flow-desk/releases) indirin, `SHA256SUMS.txt` ile karşılaştırın, açın ve `FlowDesk.exe` dosyasını başlatın. Paketi kendiniz de derleyebilirsiniz:
 
 ```powershell
 ./build.ps1          # testler, ardından releases/<sürüm>/ altında zip
