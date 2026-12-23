@@ -14,6 +14,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: dotnet build -c Release
       - run: dotnet test -c Release --no-build
       - name: Known vulnerabilities
@@ -24,6 +27,13 @@ jobs:
           if ($report -match '>\s') { exit 1 }
       - run: ./build.ps1 -SkipTests
         shell: pwsh
+      # The runner is an administrator. For those WebView2 ignores the variable that opens the debugging port and reads only this policy.
+      - name: Let the window test attach
+        shell: pwsh
+        run: New-Item 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' -Force | New-ItemProperty -Name 'FlowDesk.exe' -Value '--remote-debugging-port=0'
+      - name: Window test with the packaged program
+        shell: pwsh
+        run: node tests/ui/smoke.mjs (Get-Item releases/*/FlowDesk/FlowDesk.exe).FullName
       - uses: actions/upload-artifact@v4
         with:
           name: FlowDesk-win-x64

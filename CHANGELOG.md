@@ -7,3 +7,5 @@ First version.
 - File, HTTP, JSON, program, script, input, clipboard, logic and variable steps
 - Interval, daily, weekly and file triggers; retries and error branches
 - Import and export, six templates, English and Turkish, dark and light theme
+### Fixed before this version
+- The history showed the words `null` and `false` around the steps of a run.

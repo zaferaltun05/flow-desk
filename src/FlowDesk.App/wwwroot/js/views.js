@@ -56,9 +56,10 @@ export async function historyView() {
     list.querySelectorAll('[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed', 'false'));
     el.setAttribute('aria-pressed', 'true');
     const steps = await call('history.steps', { run: run.id });
-    detail.replaceChildren(h('h2', {}, run.workflowName), h('p', { class: 'muted' }, `${when(run.startedAt)}  ·  ${duration(run.durationMs)}  ·  ${t('ui.steps', { n: run.steps })}`),
+    // Unlike h(), replaceChildren writes null and false as words.
+    detail.replaceChildren(...[h('h2', {}, run.workflowName), h('p', { class: 'muted' }, `${when(run.startedAt)}  ·  ${duration(run.durationMs)}  ·  ${t('ui.steps', { n: run.steps })}`),
       run.error && h('p', { class: 'error-text' }, say(run.error)), h('ol', { class: 'steps' }, steps.map(x => stepLine(x, id => names[id] ?? id))),
-      run.steps > steps.length && h('p', { class: 'muted' }, t('ui.skipped', { n: run.steps - steps.length })));
+      run.steps > steps.length && h('p', { class: 'muted' }, t('ui.skipped', { n: run.steps - steps.length }))].filter(Boolean));
   });
   const draw = guard(async () => {
     const runs = await call('history.runs');

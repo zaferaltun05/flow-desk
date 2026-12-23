@@ -1,17 +1,20 @@
 // Minimal driver for the real FlowDesk window over the Chrome DevTools protocol. No packages needed (Node 22+).
 import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-export async function launch(exe, data, port) {
-  const child = spawn(exe, [], { env: { ...process.env, FLOWDESK_DATA: data, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` } });
+export async function launch(exe, data) {
+  // The browser picks a free port and writes it to this file. A file of the last run would name a dead port.
+  const portFile = `${data}/webview/EBWebView/DevToolsActivePort`;
+  rmSync(portFile, { force: true });
+  const child = spawn(exe, [], { env: { ...process.env, FLOWDESK_DATA: data, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=0' } });
   let target;
-  for (let i = 0; i < 100 && !target; i++) {
+  for (let i = 0; i < 600 && !target && child.exitCode === null; i++) { // the first start on a new computer is slow
     await sleep(100);
-    try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x => x.type === 'page' && x.url.includes('index.html')); } catch { /* not up yet */ }
+    try { target = (await (await fetch(`http://127.0.0.1:${readFileSync(portFile, 'utf8').split('\n')[0]}/json`)).json()).find(x => x.type === 'page' && x.url.includes('index.html')); } catch { /* not up yet */ }
   }
-  if (!target) { child.kill(); throw new Error('The window did not open'); }
+  if (!target) { child.kill(); throw new Error(`The window did not open (exit code ${child.exitCode})`); }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = bad; });
   let id = 0;
