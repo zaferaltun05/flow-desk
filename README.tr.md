@@ -45,6 +45,10 @@ node tests/ui/smoke.mjs      # gerçek pencereyi kullanan deneme (Node 22+)
 
 Hesap ve telemetri yok. Ağ yalnızca sizin akışınızdaki HTTP adımları çalışınca kullanılır. Ayrıntılar: [SECURITY](SECURITY.md), [PRIVACY](docs/PRIVACY.md), [bilinen sınırlamalar](docs/KNOWN_LIMITATIONS.md).
 
+## Nasıl geliştirildi?
+
+FlowDesk, insan yönlendirmesiyle yapay zekâ kodlama ajanları (Claude Code ve Antigravity) kullanılarak geliştirildi. Kodu, yazmayan bir ajan ayrıca denetledi; bkz. [docs/REVIEW.md](docs/REVIEW.md).
+
 ## Lisans
 
 [MIT](LICENSE)

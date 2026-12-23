@@ -7,6 +7,8 @@
     <Version>1.0.0</Version>
     <Authors>Zafer Sezer Altun</Authors>
     <Product>FlowDesk</Product>
+    <!-- Without this, the program would contain the path of the developer's user folder. -->
+    <PathMap Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">$(MSBuildThisFileDirectory)=/_/</PathMap>
     <Copyright>Copyright (c) 2026 Zafer Altun</Copyright>
   </PropertyGroup>
 </Project>

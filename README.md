@@ -60,6 +60,10 @@ node tests/ui/smoke.mjs                       # drives the real window (Node 22+
 
 No account and no telemetry. The network is used only by the HTTP steps of your own workflows. Script code never receives values as text, so a file called `a & calc.txt` cannot become a command. Details: [SECURITY](SECURITY.md), [PRIVACY](docs/PRIVACY.md), [known limitations](docs/KNOWN_LIMITATIONS.md).
 
+## How it was made
+
+FlowDesk was developed with AI coding agents (Claude Code and Antigravity) under human direction. An agent that did not write the code reviewed it; see [docs/REVIEW.md](docs/REVIEW.md).
+
 ## Licence
 
 [MIT](LICENSE). Third-party components: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md).
