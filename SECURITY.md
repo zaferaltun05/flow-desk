@@ -13,8 +13,6 @@ FlowDesk runs programs and scripts that the user puts into a workflow. The main 
 | Leaking keys to another server | Only http and https; user headers are dropped when a redirect leaves the host; no redirect from https to http; a value cannot add a header |
 | Data leakage | No telemetry; request headers and bodies are not written to the history; history may contain script output and can be cleared or switched off per workflow |
 
-Please report vulnerabilities privately through GitHub Security Advisories once the repository is public.
-
 ## Reporting
 
 Please use *Report a vulnerability* in the Security tab of the repository, not a public issue. Only the latest version is supported.

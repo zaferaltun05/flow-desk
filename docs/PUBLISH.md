@@ -1,5 +1,7 @@
 # Publishing notes
 
+Published at <https://github.com/zaferaltun05/flow-desk>. First release: [v1.0.0](https://github.com/zaferaltun05/flow-desk/releases/tag/v1.0.0).
+
 - **Repository name:** `flow-desk`
 - **Description:** Visual workflow automation for Windows with dry runs, content-bound approval and step-by-step debugging. Local, no account.
 - **Topics:** `automation` `workflow` `workflow-engine` `no-code` `windows` `dotnet` `csharp` `webview2` `sqlite` `desktop-app`
